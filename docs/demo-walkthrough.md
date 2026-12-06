@@ -81,3 +81,6 @@ In Loki, the log stream is:
 ```
 
 See [aws-demo.md](aws-demo.md) for the full deployment and smoke-test steps.
+To reproduce the dashboards against an existing Collector/Prometheus/Loki/Grafana
+stack instead of the AWS demo, see
+[demo-existing-stack.md](demo-existing-stack.md).

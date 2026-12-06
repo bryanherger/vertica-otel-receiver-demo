@@ -1,0 +1,23 @@
+# Prometheus scrape configuration for an existing observability stack.
+#
+# Add these jobs to your existing Prometheus configuration, or merge the
+# targets into your current scrape configuration / service discovery.
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  # Vertica metrics exported by the OpenTelemetry Collector.
+  - job_name: otel-collector
+    static_configs:
+      - targets: ["otel-collector:8889"]
+        labels:
+          service: otel-collector
+
+  # Collector internal telemetry: otelcol_receiver_accepted_* and
+  # otelcol_exporter_sent_* counters used by the pipeline dashboard.
+  - job_name: otel-collector-internal
+    static_configs:
+      - targets: ["otel-collector:8888"]
+        labels:
+          service: otel-collector

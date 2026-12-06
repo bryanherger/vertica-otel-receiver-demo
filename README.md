@@ -64,11 +64,12 @@ observability stack in Docker Compose against an existing Vertica instance.
 
 | Path | What it runs | Start here |
 | --- | --- | --- |
-| **AWS demo** | Two EC2 instances: Vertica + receiver, and Collector + Prometheus + Loki + Grafana | [docs/aws-demo.md](docs/aws-demo.md) |
-| **Local Docker demo** | Receiver + Collector + Prometheus + Grafana in Compose, against an existing Vertica | [docs/deployment.md#docker-compose](docs/deployment.md#docker-compose) |
-| **Existing cluster** | Receiver as a systemd service beside Vertica, for evaluation or development | [docs/existing-cluster.md](docs/existing-cluster.md) |
+| **1. Full AWS demo** | Two EC2 instances: Vertica + receiver, and Collector + Prometheus + Loki + Grafana | [docs/aws-demo.md](docs/aws-demo.md) |
+| **2. Existing observability stack** | Receiver on your Vertica host, feeding your existing Collector + Prometheus + Loki + Grafana | [docs/demo-existing-stack.md](docs/demo-existing-stack.md) |
+| Local Docker demo (optional) | Receiver + Collector + Prometheus + Grafana in Compose, against an existing Vertica | [docs/deployment.md#docker-compose](docs/deployment.md#docker-compose) |
+| Receiver install reference | Detailed systemd install on an existing Vertica host | [docs/existing-cluster.md](docs/existing-cluster.md) |
 
-### AWS demo
+### 1. Full AWS demo
 
 The AWS path is the full end-to-end demo. It creates a private VPC, two EC2
 instances, EBS volumes, an S3 artifact bucket, IAM/SSM wiring, and the complete
@@ -89,7 +90,17 @@ Then upload the Vertica package and license to the S3 bucket and run the two
 bootstrap scripts. The [AWS guide](docs/aws-demo.md) covers the upload commands,
 bootstrap order, smoke test, dashboards, cost, and teardown.
 
-### Local Docker demo
+### 2. Existing observability stack
+
+If you already run an OpenTelemetry Collector, Prometheus, Loki, and Grafana,
+this is the smallest demo: install the receiver beside Vertica and point it at
+your existing Collector. The guide covers the minimal Collector pipelines, the
+Prometheus scrape jobs, Grafana dashboard data-source UIDs, verification
+queries, and a short demo script.
+
+See [docs/demo-existing-stack.md](docs/demo-existing-stack.md).
+
+### Local Docker demo (optional)
 
 This path is for a workstation that can reach a Vertica instance. It starts the
 receiver, Collector, Prometheus, and Grafana; it does **not** start Vertica.
@@ -110,7 +121,7 @@ log directory holds `spread.log` and `agent.log`. See
 [the deployment guide](docs/deployment.md#docker-compose) for mount and log-path
 details.
 
-### Install on an existing Vertica cluster
+### Receiver-only install reference
 
 For a receiver-only install, use the systemd path:
 

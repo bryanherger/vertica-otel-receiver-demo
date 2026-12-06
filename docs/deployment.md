@@ -4,6 +4,8 @@ This page covers local development, Docker Compose, systemd, and Kubernetes
 deployment options. For the two demo paths, see:
 
 - [AWS demo environment](aws-demo.md) — full two-instance Terraform stack.
+- [Receiver with an existing observability stack](demo-existing-stack.md) —
+  receiver-only demo feeding your existing Collector/Prometheus/Loki/Grafana.
 - [Install on an existing Vertica cluster](existing-cluster.md) — receiver-only
   install for evaluation or development.
 

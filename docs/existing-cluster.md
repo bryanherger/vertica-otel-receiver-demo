@@ -9,6 +9,11 @@ The receiver is a standalone Python process. It reads Vertica system tables,
 optionally the `/v1/metrics` endpoint, and the Vertica log files, then exports
 OTLP metrics and logs to any OpenTelemetry Collector or OTLP-compatible backend.
 
+If you already run a Collector, Prometheus, Loki, and Grafana and want the
+demo-specific walkthrough, see
+[demo-existing-stack.md](demo-existing-stack.md). This page focuses on the
+receiver installation itself.
+
 ## 1. Prerequisites
 
 - Python **3.10+** on the Vertica host or a host that can reach Vertica.

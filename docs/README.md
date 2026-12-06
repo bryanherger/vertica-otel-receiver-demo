@@ -1,6 +1,7 @@
 # Documentation
 
 - [Demo walkthrough and screenshots](demo-walkthrough.md)
+- [Demo path 2: receiver with an existing observability stack](demo-existing-stack.md)
 - [Architecture](architecture.md)
 - [Configuration](configuration.md)
 - [Metrics](metrics.md)
