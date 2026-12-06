@@ -1,5 +1,7 @@
 # Vertica OpenTelemetry Receiver — Demo
 
+[![CI](https://github.com/bryanherger/vertica-otel-receiver-demo/actions/workflows/ci.yml/badge.svg)](https://github.com/bryanherger/vertica-otel-receiver-demo/actions/workflows/ci.yml)
+
 A demo/MVP that turns **Vertica metrics and logs into OpenTelemetry** and proves
 the path through a real OpenTelemetry Collector to Prometheus, Loki, and Grafana.
 
