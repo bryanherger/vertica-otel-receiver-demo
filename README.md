@@ -12,6 +12,10 @@ optionally the `/v1/metrics` endpoint, and the Vertica log files, then exports
 OTLP metrics and logs over HTTP/protobuf or gRPC. Any Collector or OTLP backend
 can consume the result without knowing what Vertica is.
 
+The Python distribution is named `vertica-otel-receiver`; this repository is the
+demo/MVP packaging of that receiver, with the AWS and local demo environments and
+the supporting documentation.
+
 ## What the demo shows
 
 - A real Vertica database emitting metrics and logs.
