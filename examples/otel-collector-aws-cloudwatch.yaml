@@ -1,0 +1,39 @@
+# AWS CloudWatch through the CloudWatch EMF and CloudWatch Logs exporters.
+#
+# Required environment:
+#   AWS_REGION
+#   AWS credentials with logs:PutLogEvents and cloudwatch:PutMetricData
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 0.0.0.0:4317
+      http:
+        endpoint: 0.0.0.0:4318
+
+processors:
+  batch: {}
+
+exporters:
+  awsemf:
+    region: ${env:AWS_REGION}
+    log_group_name: /vertica/otel
+    namespace: Vertica
+    dimension_rollup_option: NoDimensionRollup
+    resource_to_telemetry_conversion:
+      enabled: true
+  awscloudwatch:
+    region: ${env:AWS_REGION}
+    log_group_name: /vertica/otel
+    log_stream_name: vertica
+
+service:
+  pipelines:
+    metrics:
+      receivers: [otlp]
+      processors: [batch]
+      exporters: [awsemf]
+    logs:
+      receivers: [otlp]
+      processors: [batch]
+      exporters: [awscloudwatch]

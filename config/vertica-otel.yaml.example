@@ -1,0 +1,131 @@
+# Vertica OpenTelemetry receiver — annotated example configuration.
+#
+# Copy this file to config/vertica-otel.yaml and edit the connection details.
+# Values in ${...} are expanded from the environment.  A missing variable
+# without a default is a configuration error, which is intentional for secrets.
+
+service:
+  name: vertica
+  environment: production
+  # Defaults to the first Vertica node name when empty.
+  instance_id: ""
+  # Log tail checkpoints are stored here.  Use an absolute path in production.
+  state_dir: /var/lib/vertica-otel
+  log_level: INFO          # DEBUG, INFO, WARNING, ERROR
+  log_format: text         # text or json
+  health:
+    enabled: true
+    host: 127.0.0.1        # use 0.0.0.0 only behind a trusted network / proxy
+    port: 8080
+
+vertica:
+  host: localhost
+  port: 5433
+  database: eedb
+  user: dbadmin
+  # Prefer password_env.  `password` is available for local development only.
+  password: ""
+  password_env: VERTICA_PASSWORD
+  password_file: ""
+  # disable | prefer | require | verify-ca | verify-full
+  tlsmode: prefer
+  tls_ca_file: ""
+  tls_cert_file: ""
+  tls_key_file: ""
+  connection_timeout: 10s
+  session_label: vertica-otel-receiver
+
+  # Optional Prometheus endpoint.  In current Vertica releases this endpoint
+  # normally requires the dbadmin password or a client certificate.  When it is
+  # disabled, the SQL collectors still provide metrics.
+  metrics_endpoint:
+    enabled: false
+    url: https://localhost:8443/v1/metrics
+    auth_type: basic       # basic | bearer | none
+    username: dbadmin
+    password: ""
+    password_env: VERTICA_METRICS_PASSWORD
+    password_file: ""
+    bearer_token: ""
+    bearer_token_env: VERTICA_METRICS_TOKEN
+    verify_tls: true
+    ca_file: ""
+    # Optional mTLS client certificate for the documented dbadmin certificate
+    # authentication path.  Leave empty when using password auth.
+    client_cert_file: ""
+    client_key_file: ""
+    timeout: 10s
+    headers: {}
+    headers_env: {}
+
+collectors:
+  prometheus:
+    enabled: true
+    interval: 30s
+    # Relative paths are resolved against this configuration file.
+    metric_mapping: ../metadata/metrics.yaml
+    max_series: 20000
+    include_labels: true
+    # Raw names to drop before mapping.  The built-in default excludes metrics
+    # that overlap with the SQL collectors (node counts, query counts/duration,
+    # resource-pool memory, CPU/memory/disk percentages, database info).
+    # Set to [] only if you disable the overlapping SQL collectors.
+    # exclude_metrics: []
+
+  inventory:
+    enabled: true
+    interval: 60s
+    include_host_resources: true
+    include_system_resource_usage: true
+
+  queries:
+    enabled: true
+    interval: 30s
+    lookback: 300s          # first poll / restart backfill window
+    overlap: 5s             # overlap used for at-least-once delivery
+    long_running_threshold: 30s
+    long_running_repeat: 300s
+    include_resource_pool: true
+    max_rows: 5000
+    include_query_text: false
+    query_text_max_length: 512
+    duration_buckets: [0.005, 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1, 2.5, 5, 10, 30, 60, 300]
+    memory_buckets_mb: [1, 5, 10, 50, 100, 250, 500, 1000, 2500, 5000, 10000]
+
+  logs:
+    enabled: true
+    interval: 10s
+    start_at: end           # beginning | end
+    max_bytes_per_poll: 1MB
+    multiline: true
+    timezone: UTC           # timezone used for naive Vertica log timestamps
+    derive_events: true
+    checkpoint_file: logs.json
+    files:
+      - path: /home/dbadmin/eedb/v_eedb_node0001_catalog/vertica.log
+        component: vertica
+        node: v_eedb_node0001
+      - path: /opt/vertica/log/spread.log
+        component: spread
+      - path: /opt/vertica/log/agent.log
+        component: agent
+
+otlp:
+  endpoint: http://localhost:4318
+  protocol: http/protobuf   # http/protobuf | grpc
+  headers: {}
+  # Map header name -> environment variable name, e.g.:
+  # headers_env:
+  #   authorization: OTEL_EXPORTER_OTLP_HEADERS_AUTHORIZATION
+  headers_env: {}
+  compression: none         # none | gzip
+  timeout: 10s
+  insecure: true            # gRPC only; HTTP uses tls.insecure_skip_verify
+  tls:
+    ca_file: ""
+    cert_file: ""
+    key_file: ""
+    insecure_skip_verify: false
+  batch_max_metrics: 2000
+  batch_max_logs: 2000
+  export_interval: 5s

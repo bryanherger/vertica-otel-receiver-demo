@@ -1,0 +1,57 @@
+name: Bug report
+description: Report a defect in the Vertica OpenTelemetry receiver
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not include credentials, customer data, or sensitive log contents.
+  - type: input
+    id: version
+    attributes:
+      label: Receiver version
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: vertica
+    attributes:
+      label: Vertica version
+      placeholder: "v26.2.0-1"
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - metrics endpoint
+        - SQL inventory
+        - query telemetry
+        - logs
+        - OTLP export
+        - deployment
+        - documentation
+        - other
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Include the expected behavior and a minimal reproduction.
+    validations:
+      required: true
+  - type: textarea
+    id: config
+    attributes:
+      label: Relevant configuration
+      description: Redact passwords, tokens, hostnames, and customer data.
+      render: yaml
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs
+      description: Redact secrets and sensitive data.
+      render: text

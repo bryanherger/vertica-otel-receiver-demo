@@ -1,0 +1,64 @@
+service:
+  name: vertica
+  environment: docker-compose
+  instance_id: ""
+  state_dir: /var/lib/vertica-otel
+  log_level: INFO
+  log_format: text
+  health:
+    enabled: true
+    host: 0.0.0.0
+    port: 8080
+
+vertica:
+  host: ${VERTICA_HOST:-host.docker.internal}
+  port: ${VERTICA_PORT:-5433}
+  database: ${VERTICA_DATABASE:-eedb}
+  user: ${VERTICA_USER:-dbadmin}
+  password: ""
+  password_env: VERTICA_PASSWORD
+  tlsmode: ${VERTICA_TLSMODE:-disable}
+  connection_timeout: 10s
+  session_label: vertica-otel-receiver
+  metrics_endpoint:
+    enabled: false
+
+collectors:
+  prometheus:
+    enabled: false
+  inventory:
+    enabled: true
+    interval: 30s
+  queries:
+    enabled: true
+    interval: 15s
+    lookback: 300s
+    overlap: 5s
+    long_running_threshold: 30s
+    include_resource_pool: true
+  logs:
+    enabled: true
+    interval: 10s
+    start_at: end
+    timezone: ${VERTICA_LOG_TIMEZONE:-UTC}
+    files:
+      - path: /var/log/vertica/catalog/vertica.log
+        component: vertica
+      - path: /var/log/vertica/catalog/editor.log
+        component: editor
+      - path: /var/log/vertica/catalog/dbLog
+        component: spread
+        start_at: beginning
+      - path: /var/log/vertica/system/spread.log
+        component: spread
+      - path: /var/log/vertica/system/agent.log
+        component: agent
+
+otlp:
+  endpoint: http://otel-collector:4318
+  protocol: http/protobuf
+  compression: gzip
+  timeout: 10s
+  insecure: true
+  batch_max_metrics: 2000
+  batch_max_logs: 2000

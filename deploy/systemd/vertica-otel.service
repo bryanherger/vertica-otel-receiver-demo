@@ -1,0 +1,33 @@
+[Unit]
+Description=Vertica OpenTelemetry Receiver
+Documentation=https://github.com/bryanherger/vertica-otel-receiver-demo
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=vertica-otel
+Group=vertica-otel
+SupplementaryGroups=verticadba
+EnvironmentFile=-/etc/vertica-otel/vertica-otel.env
+ExecStart=/opt/vertica-otel/bin/vertica-otel run --config /etc/vertica-otel/config.yaml
+Restart=on-failure
+RestartSec=5s
+TimeoutStopSec=30s
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/var/lib/vertica-otel
+ReadOnlyPaths=/opt/vertica/log
+CapabilityBoundingSet=
+LockPersonality=true
+MemoryDenyWriteExecute=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=true
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target

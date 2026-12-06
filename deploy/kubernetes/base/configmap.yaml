@@ -1,0 +1,53 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: vertica-otel-config
+  namespace: vertica-otel
+data:
+  config.yaml: |
+    service:
+      name: vertica
+      environment: production
+      state_dir: /var/lib/vertica-otel
+      log_level: INFO
+      health:
+        enabled: true
+        host: 0.0.0.0
+        port: 8080
+
+    vertica:
+      host: vertica.example.internal
+      port: 5433
+      database: eedb
+      user: otel_monitor
+      password_env: VERTICA_PASSWORD
+      tlsmode: require
+      metrics_endpoint:
+        enabled: false
+
+    collectors:
+      prometheus:
+        enabled: false
+      inventory:
+        enabled: true
+        interval: 60s
+      queries:
+        enabled: true
+        interval: 30s
+        lookback: 300s
+        long_running_threshold: 30s
+      logs:
+        enabled: true
+        interval: 10s
+        start_at: end
+        timezone: UTC
+        files:
+          - path: /var/log/vertica/vertica.log
+            component: vertica
+          - path: /var/log/vertica/spread.log
+            component: spread
+
+    otlp:
+      endpoint: http://otel-collector.observability.svc.cluster.local:4318
+      protocol: http/protobuf
+      compression: gzip

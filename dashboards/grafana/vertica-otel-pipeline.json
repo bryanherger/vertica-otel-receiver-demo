@@ -1,0 +1,297 @@
+{
+  "annotations": {
+    "list": []
+  },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 1,
+  "id": null,
+  "links": [],
+  "liveNow": false,
+  "panels": [
+    {
+      "id": 1,
+      "title": "OTLP metric points accepted",
+      "type": "stat",
+      "gridPos": {
+        "h": 5,
+        "w": 6,
+        "x": 0,
+        "y": 0
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(increase(otelcol_receiver_accepted_metric_points[$__range]))",
+          "legendFormat": "accepted"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {},
+      "description": "Metric points accepted by the OTel Collector's OTLP receiver for the selected time range"
+    },
+    {
+      "id": 2,
+      "title": "OTLP log records accepted",
+      "type": "stat",
+      "gridPos": {
+        "h": 5,
+        "w": 6,
+        "x": 6,
+        "y": 0
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(increase(otelcol_receiver_accepted_log_records[$__range]))",
+          "legendFormat": "accepted"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {},
+      "description": "Log records accepted by the OTel Collector's OTLP receiver for the selected time range"
+    },
+    {
+      "id": 3,
+      "title": "Collector process uptime",
+      "type": "stat",
+      "gridPos": {
+        "h": 5,
+        "w": 6,
+        "x": 12,
+        "y": 0
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "max(otelcol_process_uptime)",
+          "legendFormat": "uptime"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "options": {},
+      "description": "Uptime of the OpenTelemetry Collector process"
+    },
+    {
+      "id": 4,
+      "title": "OTel pipeline health",
+      "type": "stat",
+      "gridPos": {
+        "h": 5,
+        "w": 6,
+        "x": 18,
+        "y": 0
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "count(up{job=\"otel-collector-internal\"} == 1)",
+          "legendFormat": "collector targets up"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "green",
+                "value": 1
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {},
+      "description": "Prometheus can scrape the Collector's own internal metrics endpoint"
+    },
+    {
+      "id": 5,
+      "title": "Metric points per second: OTLP receiver vs exporters",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 0,
+        "y": 5
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(rate(otelcol_receiver_accepted_metric_points[5m]))",
+          "legendFormat": "accepted by receiver"
+        },
+        {
+          "refId": "B",
+          "expr": "sum(rate(otelcol_exporter_sent_metric_points[5m]))",
+          "legendFormat": "sent by exporters"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {},
+      "description": "OTel Collector receiver accepted vs exporter sent metric points"
+    },
+    {
+      "id": 6,
+      "title": "Log records per second: OTLP receiver vs exporters",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 12,
+        "y": 5
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(rate(otelcol_receiver_accepted_log_records[5m]))",
+          "legendFormat": "accepted by receiver"
+        },
+        {
+          "refId": "B",
+          "expr": "sum(rate(otelcol_exporter_sent_log_records[5m]))",
+          "legendFormat": "sent by exporters"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {},
+      "description": "OTel Collector receiver accepted vs exporter sent log records"
+    },
+    {
+      "id": 7,
+      "title": "Vertica metrics arriving via OTel",
+      "type": "table",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 14
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "count by (job, instance, otel_scope_name, otel_scope_version) ({__name__=~\"vertica_.*\"})",
+          "format": "table",
+          "instant": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "transformations": [
+        {
+          "id": "labelsToFields",
+          "options": {
+            "mode": "columns"
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            }
+          }
+        }
+      ],
+      "options": {},
+      "description": "This table shows the OTel scope and Collector endpoint attached to Vertica metrics"
+    },
+    {
+      "id": 8,
+      "title": "How to read this dashboard",
+      "type": "text",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 14
+      },
+      "options": {
+        "mode": "markdown",
+        "content": "**OTel receiver → Collector proof**\n\n- `otelcol_receiver_accepted_*` increases only when the Collector accepts OTLP traffic on `4318` (HTTP) or `4317` (gRPC).\n- `otelcol_exporter_sent_*` shows the Collector forwarding to the `prometheus` and `otlp_http/loki` exporters.\n- Vertica metrics carry `otel_scope_name=\"vertica-otel-receiver\"` and `instance=\"otel-collector:8889\"`.\n- Vertica logs in Loki carry `telemetry_sdk_name=\"vertica-otel-receiver\"`, `scope_name`, and `telemetry_sdk_language=\"python\"`.\n\nReceiver self-checks on the Vertica node:\n\n```\nssh ubuntu@<vertica-node> \\\n  'curl -s localhost:8088/readyz; curl -s localhost:8088/metrics'\n```\n\nCollector debug output on the observability node:\n\n```\ncd /opt/vertica-otel-demo/deploy/aws/observability\nsudo docker compose logs --tail=50 otel-collector\n```"
+      }
+    }
+  ],
+  "refresh": "10s",
+  "schemaVersion": 39,
+  "tags": [
+    "vertica",
+    "opentelemetry",
+    "otel",
+    "collector"
+  ],
+  "templating": {
+    "list": []
+  },
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "browser",
+  "title": "OTel Pipeline — Receiver to Collector",
+  "uid": "vertica-otel-pipeline",
+  "version": 1,
+  "weekStart": ""
+}

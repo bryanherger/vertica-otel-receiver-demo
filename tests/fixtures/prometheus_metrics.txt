@@ -1,0 +1,22 @@
+# HELP vertica_resource_pool_memory_size_actual_kb Actual memory size
+# TYPE vertica_resource_pool_memory_size_actual_kb gauge
+vertica_resource_pool_memory_size_actual_kb{node_name="v_eedb_node0001",pool_name="general",is_internal="false"} 1024
+# HELP vertica_query_total Completed queries
+# TYPE vertica_query_total counter
+vertica_query_total{node_name="v_eedb_node0001",user_name="alice",success="true"} 12
+vertica_query_total{node_name="v_eedb_node0001",user_name="alice",success="false"} 2
+# HELP vertica_cpu_usage_percent CPU utilization
+# TYPE vertica_cpu_usage_percent gauge
+vertica_cpu_usage_percent{node_name="v_eedb_node0001"} 42.5
+# HELP vertica_query_duration_seconds Query duration histogram
+# TYPE vertica_query_duration_seconds histogram
+vertica_query_duration_seconds_bucket{node_name="v_eedb_node0001",le="0.1"} 3
+vertica_query_duration_seconds_bucket{node_name="v_eedb_node0001",le="0.5"} 7
+vertica_query_duration_seconds_bucket{node_name="v_eedb_node0001",le="1"} 9
+vertica_query_duration_seconds_bucket{node_name="v_eedb_node0001",le="+Inf"} 10
+vertica_query_duration_seconds_sum{node_name="v_eedb_node0001"} 2.5
+vertica_query_duration_seconds_count{node_name="v_eedb_node0001"} 10
+# A metric with an escaped label and a NaN value
+vertica_custom_metric{node_name="v_eedb_node0001",message="a\"b",path="C:\\tmp"} NaN
+# Exemplar form, which should be ignored
+vertica_query_total{node_name="v_eedb_node0001",user_name="bob",success="true"} 5 # {trace_id="abc"} 1

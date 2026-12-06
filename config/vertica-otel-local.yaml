@@ -1,0 +1,93 @@
+# Local demo configuration for a single-node Vertica instance.
+#
+# This file is intended for a receiver running on the same host as Vertica.
+# Copy it and adjust host, database, log paths, and credentials for your
+# environment. The optional /v1/metrics endpoint is disabled because it usually
+# requires dbadmin credentials or a client certificate; the SQL collectors still
+# produce metrics.
+service:
+  name: vertica
+  environment: development
+  instance_id: ""
+  state_dir: ../state
+  log_level: INFO
+  log_format: text
+  health:
+    enabled: true
+    host: 127.0.0.1
+    port: 8088
+
+vertica:
+  host: localhost
+  port: 5433
+  database: eedb
+  user: dbadmin
+  password: ""
+  password_env: VERTICA_PASSWORD
+  tlsmode: disable
+  connection_timeout: 10s
+  session_label: vertica-otel-receiver
+  metrics_endpoint:
+    enabled: false
+    url: https://localhost:8443/v1/metrics
+    auth_type: basic
+    username: dbadmin
+    password: ""
+    password_env: VERTICA_METRICS_PASSWORD
+    verify_tls: false
+    timeout: 10s
+
+collectors:
+  prometheus:
+    enabled: false
+    interval: 30s
+    metric_mapping: ../metadata/metrics.yaml
+    max_series: 20000
+    include_labels: true
+  inventory:
+    enabled: true
+    interval: 30s
+    include_host_resources: true
+    include_system_resource_usage: true
+  queries:
+    enabled: true
+    interval: 15s
+    lookback: 300s
+    overlap: 5s
+    long_running_threshold: 30s
+    long_running_repeat: 300s
+    include_resource_pool: true
+    max_rows: 5000
+    include_query_text: false
+  logs:
+    enabled: true
+    interval: 10s
+    start_at: end
+    max_bytes_per_poll: 200KB
+    multiline: true
+    timezone: UTC
+    derive_events: true
+    files:
+      - path: /home/dbadmin/eedb/v_eedb_node0001_catalog/vertica.log
+        component: vertica
+      - path: /home/dbadmin/eedb/dbLog
+        component: spread
+        # dbLog is small (~40 KB); backfill it once so a fresh state still
+        # demonstrates Spread parsing.  Set to end for pure tailing.
+        start_at: beginning
+      - path: /home/dbadmin/eedb/v_eedb_node0001_catalog/editor.log
+        component: editor
+      - path: /opt/vertica/log/agent.log
+        component: agent
+
+otlp:
+  endpoint: http://localhost:4318
+  protocol: http/protobuf
+  headers: {}
+  headers_env: {}
+  compression: none
+  timeout: 10s
+  insecure: true
+  batch_max_metrics: 2000
+  batch_max_logs: 2000
+  export_interval: 5s

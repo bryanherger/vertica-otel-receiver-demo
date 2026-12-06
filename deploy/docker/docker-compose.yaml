@@ -1,0 +1,73 @@
+services:
+  vertica-otel:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile
+    image: vertica-otel-receiver:local
+    restart: unless-stopped
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    group_add:
+      - "${VERTICADBA_GID:-1001}"
+    environment:
+      VERTICA_HOST: ${VERTICA_HOST:-host.docker.internal}
+      VERTICA_PORT: ${VERTICA_PORT:-5433}
+      VERTICA_DATABASE: ${VERTICA_DATABASE:-eedb}
+      VERTICA_USER: ${VERTICA_USER:-dbadmin}
+      VERTICA_PASSWORD: ${VERTICA_PASSWORD:-}
+      VERTICA_LOG_TIMEZONE: ${VERTICA_LOG_TIMEZONE:-UTC}
+    volumes:
+      - ./config.yaml:/etc/vertica-otel/config.yaml:ro
+      - ${VERTICA_CATALOG_DIR:-/home/dbadmin/eedb/v_eedb_node0001_catalog}:/var/log/vertica/catalog:ro
+      - ${VERTICA_LOG_DIR:-/opt/vertica/log}:/var/log/vertica/system:ro
+      - vertica-otel-state:/var/lib/vertica-otel
+    ports:
+      - "8080:8080"
+    depends_on:
+      - otel-collector
+
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.115.0
+    restart: unless-stopped
+    command: ["--config=/etc/otel/config.yaml"]
+    volumes:
+      - ../../examples/collector-local-stack.yaml:/etc/otel/config.yaml:ro
+    ports:
+      - "4317:4317"
+      - "4318:4318"
+      - "8889:8889"
+
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    restart: unless-stopped
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.retention.time=7d
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    ports:
+      - "9090:9090"
+    depends_on:
+      - otel-collector
+
+  grafana:
+    image: grafana/grafana:11.2.0
+    restart: unless-stopped
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ../../dashboards/grafana:/var/lib/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+    ports:
+      - "3000:3000"
+    depends_on:
+      - prometheus
+
+volumes:
+  vertica-otel-state:
+  prometheus-data:
+  grafana-data:

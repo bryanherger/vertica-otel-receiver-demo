@@ -1,0 +1,80 @@
+# Receiver configuration for the AWS demo.
+# __OBS_IP__, __DB_NAME__, __CATALOG_DIR__, __DB_LOG_PATH__, and __AWS_REGION__ are substituted
+# by deploy/aws/scripts/bootstrap-vertica.sh.
+service:
+  name: vertica
+  environment: aws-demo
+  state_dir: /var/lib/vertica-otel
+  log_level: INFO
+  log_format: text
+  health:
+    enabled: true
+    host: 127.0.0.1
+    port: 8088
+
+vertica:
+  host: localhost
+  port: 5433
+  database: __DB_NAME__
+  user: dbadmin
+  password: ""
+  password_file: /etc/vertica-otel/db-password
+  tlsmode: disable
+  connection_timeout: 10s
+  session_label: vertica-otel-demo
+  metrics_endpoint:
+    enabled: true
+    url: https://localhost:8443/v1/metrics
+    auth_type: basic
+    username: dbadmin
+    password_file: /etc/vertica-otel/metrics-password
+    verify_tls: false
+    timeout: 10s
+
+collectors:
+  prometheus:
+    enabled: true
+    interval: 30s
+    metric_mapping: /opt/vertica-otel/metadata/metrics.yaml
+    max_series: 20000
+    include_labels: true
+  inventory:
+    enabled: true
+    interval: 30s
+  queries:
+    enabled: true
+    interval: 30s
+    lookback: 300s
+    overlap: 5s
+    long_running_threshold: 5s
+    long_running_repeat: 60s
+    include_resource_pool: true
+    max_rows: 5000
+    include_query_text: false
+  logs:
+    enabled: true
+    interval: 10s
+    start_at: beginning
+    max_bytes_per_poll: 500KB
+    multiline: true
+    timezone: UTC
+    derive_events: true
+    files:
+      - path: __CATALOG_DIR__/vertica.log
+        component: vertica
+      - path: __CATALOG_DIR__/editor.log
+        component: editor
+      - path: __DB_LOG_PATH__
+        component: spread
+      - path: /opt/vertica/log/agent.log
+        component: agent
+
+otlp:
+  endpoint: http://__OBS_IP__:4318
+  protocol: http/protobuf
+  compression: gzip
+  timeout: 10s
+  insecure: true
+  batch_max_metrics: 2000
+  batch_max_logs: 2000
+  export_interval: 5s

@@ -1,0 +1,41 @@
+# Grafana Loki log pipeline.
+#
+# The receiver exports OTLP logs; the Collector converts them to Loki streams.
+# Metrics are exported through the Prometheus exporter for Grafana scraping.
+#
+# Required environment:
+#   LOKI_ENDPOINT=http://loki:3100/loki/api/v1/push
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 0.0.0.0:4317
+      http:
+        endpoint: 0.0.0.0:4318
+
+processors:
+  batch: {}
+
+exporters:
+  loki:
+    endpoint: ${env:LOKI_ENDPOINT}
+    labels:
+      resource:
+        service.name: service_name
+        db.namespace: db_namespace
+      attributes:
+        vertica.log.component: component
+        vertica.node.name: node
+  prometheus:
+    endpoint: 0.0.0.0:8889
+
+service:
+  pipelines:
+    metrics:
+      receivers: [otlp]
+      processors: [batch]
+      exporters: [prometheus]
+    logs:
+      receivers: [otlp]
+      processors: [batch]
+      exporters: [loki]

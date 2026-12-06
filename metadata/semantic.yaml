@@ -1,0 +1,53 @@
+# Machine-readable summary of the semantic mapping used by the receiver.
+# This file is documentation/metadata; runtime mapping is in metrics.yaml and
+# the collector code.
+version: 1
+resource_attributes:
+  service.name: vertica
+  service.version: receiver version
+  service.instance.id: Vertica node name
+  deployment.environment.name: configured environment
+  db.system: vertica
+  db.name: database name
+  db.namespace: database name
+  vertica.version: version() string
+  vertica.mode: eon | enterprise | unknown
+  vertica.cluster: database name
+  vertica.subcluster: first node subcluster when available
+  host.name: node or host name
+  vertica.node.name: node name
+metric_families:
+  inventory:
+    - vertica.node.info
+    - vertica.node.up
+    - vertica.node.count
+    - vertica.resource_pool.memory.usage
+    - vertica.resource_pool.query.running
+    - vertica.query.running
+    - vertica.session.active
+    - vertica.ros.used
+    - system.memory.usage
+    - system.filesystem.usage
+  query:
+    - vertica.query.count
+    - vertica.query.error.count
+    - vertica.query.duration
+    - vertica.query.memory.acquired
+  prometheus:
+    - source: https://host:8443/v1/metrics
+      mapping: metadata/metrics.yaml
+log_attributes:
+  - vertica.log.file
+  - vertica.log.component
+  - vertica.log.severity
+  - vertica.log.thread
+  - vertica.node.name
+  - vertica.error.code
+  - event.name
+event_names:
+  - vertica.query.long_running
+  - vertica.log.rotation
+  - vertica.node.left_cluster
+  - vertica.node.down
+  - vertica.cluster.shutdown
+  - vertica.memory.pressure

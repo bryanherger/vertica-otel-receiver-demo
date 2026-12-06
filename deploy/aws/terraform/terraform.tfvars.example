@@ -1,0 +1,17 @@
+# Copy to terraform.tfvars and edit.
+aws_region = "us-east-1"
+admin_cidr = "203.0.113.10/32" # replace with your public IP
+key_name   = "my-ec2-key"
+
+# Optional: add a second administrator CIDR, for example a VPN or office address.
+# additional_admin_cidrs = ["198.51.100.20/32"]
+
+# Optional: install a Vertica license from S3. Vertica 26.3 requires a
+# trial/enterprise license; see docs/aws-demo.md.
+# vertica_license_key = "install/vertica_license.xml"
+
+# Optional sizing overrides
+# vertica_instance_type       = "m6i.2xlarge"
+# observability_instance_type = "t3.large"
+# vertica_data_volume_size    = 200
+# observability_data_volume_size = 100

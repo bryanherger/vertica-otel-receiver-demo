@@ -1,0 +1,6 @@
+2026-01-02 03:04:05.678 Init Session:0xabc123 [Main] <INFO> New log
+2026-01-02 03:04:06.100 Spread Client:0xabc123 [Comms] <INFO> nodeSetNotifier: node v_eedb_node0002 left the cluster
+2026-01-02 03:04:07.200 Init Session:0xabc123 [Main] <ERROR> @v_eedb_node0001: 57V03/4748: Shutdown in progress. No longer accepting connections
+2026-01-02 03:04:08.300 Init Session:0xabc123 [Main] <WARNING> Out of memory while processing
+    continuation line one
+    continuation line two

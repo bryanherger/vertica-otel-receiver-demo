@@ -1,0 +1,458 @@
+# Metric name and label mapping for Vertica's Prometheus /v1/metrics endpoint.
+#
+# These names were verified against Vertica 26.2.0.  Unknown metrics still get
+# a deterministic fallback name, but every metric exposed by the tested endpoint
+# has an explicit mapping below.
+version: 1
+prefix: vertica
+label_map:
+  allocator_pool_name: vertica.allocator.pool.name
+  component: vertica.component
+  dashboard_db_name: vertica.dashboard.db_name
+  database_name: vertica.database
+  db_name: vertica.database
+  device_name: system.device
+  error: vertica.query.error
+  error_code: vertica.error.code
+  error_level: vertica.error.level
+  file_system: vertica.filesystem.name
+  health_metric_name: vertica.health.metric
+  health_watchdog_module_type: vertica.health.module
+  host: host.name
+  host_name: host.name
+  initiator: vertica.query.initiator
+  is_internal: vertica.pool.internal
+  location_usage: vertica.storage.location.usage
+  node: vertica.node.name
+  node_name: vertica.node.name
+  node_start_time: vertica.node.start_time
+  pool_name: vertica.pool.name
+  projection_name: vertica.projection.name
+  query_type: vertica.query.type
+  request_type: vertica.query.type
+  resource_pool: vertica.pool.name
+  revive_instance_id: vertica.revive_instance_id
+  schema_name: vertica.schema.name
+  severity: vertica.severity
+  storage_location: vertica.storage.location
+  storage_name: vertica.storage.location
+  storage_path: vertica.storage.path
+  storage_status: vertica.storage.status
+  storage_usage: vertica.storage.usage
+  subcluster_name: vertica.subcluster
+  success: vertica.query.success
+  table_name: vertica.table.name
+  type: vertica.type
+  type_name: vertica.type.name
+  user_name: vertica.user.name
+  username: vertica.user.name
+  version: vertica.build.version
+metrics:
+  vertica_allocator_total_size_bytes:
+    description: Vertica metric vertica_allocator_total_size_bytes
+    name: vertica.allocator.size
+    unit: By
+  vertica_build_info:
+    description: Vertica metric vertica_build_info
+    name: vertica.build.info
+    unit: '1'
+  vertica_cpu_aggregate_usage_percentage:
+    description: Vertica metric vertica_cpu_aggregate_usage_percentage
+    name: system.cpu.utilization
+    transform: percent_to_ratio
+    unit: '1'
+  vertica_data_size_compressed_mb:
+    description: Vertica metric vertica_data_size_compressed_mb
+    name: vertica.data.size.compressed
+    transform: megabytes_to_bytes
+    unit: By
+  vertica_data_size_estimation_error_mb:
+    description: Vertica metric vertica_data_size_estimation_error_mb
+    name: vertica.data.size.estimation.error
+    transform: megabytes_to_bytes
+    unit: By
+  vertica_db_info:
+    description: Vertica metric vertica_db_info
+    name: vertica.database.info
+    unit: '1'
+  vertica_disk_storage_free_mb:
+    description: Vertica metric vertica_disk_storage_free_mb
+    name: system.filesystem.free
+    transform: megabytes_to_bytes
+    unit: By
+  vertica_disk_storage_free_percent:
+    description: Vertica metric vertica_disk_storage_free_percent
+    name: system.filesystem.free.ratio
+    transform: percent_to_ratio
+    unit: '1'
+  vertica_disk_storage_latency_seek_per_second:
+    description: Vertica metric vertica_disk_storage_latency_seek_per_second
+    name: vertica.storage.latency.seek
+    unit: '{operation}/s'
+  vertica_disk_storage_throughput_mb_per_second:
+    description: Vertica metric vertica_disk_storage_throughput_mb_per_second
+    name: vertica.storage.throughput
+    transform: megabytes_to_bytes
+    unit: By/s
+  vertica_disk_storage_total_mb:
+    description: Vertica metric vertica_disk_storage_total_mb
+    name: system.filesystem.limit
+    transform: megabytes_to_bytes
+    unit: By
+  vertica_disk_storage_used_mb:
+    description: Vertica metric vertica_disk_storage_used_mb
+    name: system.filesystem.usage
+    transform: megabytes_to_bytes
+    unit: By
+  vertica_errors:
+    description: Vertica metric vertica_errors
+    kind: sum
+    name: vertica.errors
+    unit: '{error}'
+  vertica_estimated_data_size_raw_mb:
+    description: Vertica metric vertica_estimated_data_size_raw_mb
+    name: vertica.data.size.raw.estimated
+    transform: megabytes_to_bytes
+    unit: By
+  vertica_file_system_attempted_operations_total:
+    description: Vertica metric vertica_file_system_attempted_operations_total
+    name: vertica.filesystem.operations.attempted
+    unit: '{operation}'
+  vertica_file_system_data_reads_total:
+    description: Vertica metric vertica_file_system_data_reads_total
+    name: vertica.filesystem.data.reads
+    unit: '{operation}'
+  vertica_file_system_data_writes_total:
+    description: Vertica metric vertica_file_system_data_writes_total
+    name: vertica.filesystem.data.writes
+    unit: '{operation}'
+  vertica_file_system_downstream_bytes:
+    description: Vertica metric vertica_file_system_downstream_bytes
+    name: vertica.filesystem.bytes.downstream
+    unit: By
+  vertica_file_system_failed_operations_total:
+    description: Vertica metric vertica_file_system_failed_operations_total
+    name: vertica.filesystem.operations.failed
+    unit: '{operation}'
+  vertica_file_system_metadata_reads_total:
+    description: Vertica metric vertica_file_system_metadata_reads_total
+    name: vertica.filesystem.metadata.reads
+    unit: '{operation}'
+  vertica_file_system_metadata_writes_total:
+    description: Vertica metric vertica_file_system_metadata_writes_total
+    name: vertica.filesystem.metadata.writes
+    unit: '{operation}'
+  vertica_file_system_open_files_counter:
+    description: Vertica metric vertica_file_system_open_files_counter
+    name: vertica.filesystem.open_files
+    unit: '{file}'
+  vertica_file_system_overall_average_latency_ms:
+    description: Vertica metric vertica_file_system_overall_average_latency_ms
+    name: vertica.filesystem.latency
+    transform: milliseconds_to_seconds
+    unit: s
+  vertica_file_system_overall_downstream_throughput_mb_s:
+    description: Vertica metric vertica_file_system_overall_downstream_throughput_mb_s
+    name: vertica.filesystem.throughput.downstream
+    transform: megabytes_to_bytes
+    unit: By/s
+  vertica_file_system_overall_upstream_throughput_mb_s:
+    description: Vertica metric vertica_file_system_overall_upstream_throughput_mb_s
+    name: vertica.filesystem.throughput.upstream
+    transform: megabytes_to_bytes
+    unit: By/s
+  vertica_file_system_reader_counter:
+    description: Vertica metric vertica_file_system_reader_counter
+    name: vertica.filesystem.readers
+    unit: '{reader}'
+  vertica_file_system_retries_total:
+    description: Vertica metric vertica_file_system_retries_total
+    name: vertica.filesystem.operations.retries
+    unit: '{operation}'
+  vertica_file_system_total_request_duration_ms:
+    description: Vertica metric vertica_file_system_total_request_duration_ms
+    name: vertica.filesystem.request.duration
+    transform: milliseconds_to_seconds
+    unit: s
+  vertica_file_system_upstream_bytes:
+    description: Vertica metric vertica_file_system_upstream_bytes
+    name: vertica.filesystem.bytes.upstream
+    unit: By
+  vertica_file_system_writer_counter:
+    description: Vertica metric vertica_file_system_writer_counter
+    name: vertica.filesystem.writers
+    unit: '{writer}'
+  vertica_health_watchdog_module_health_metric_information:
+    description: Vertica metric vertica_health_watchdog_module_health_metric_information
+    name: vertica.health.watchdog
+    unit: '1'
+  vertica_is_readonly:
+    description: Vertica metric vertica_is_readonly
+    name: vertica.node.readonly
+    unit: '1'
+  vertica_last_audit_end_time:
+    description: Vertica metric vertica_last_audit_end_time
+    name: vertica.license.last_audit.end_time
+    unit: s
+  vertica_license_node_count:
+    description: Vertica metric vertica_license_node_count
+    name: vertica.license.node_count
+    unit: '{node}'
+  vertica_license_size_mb:
+    description: Vertica metric vertica_license_size_mb
+    name: vertica.license.size
+    transform: megabytes_to_bytes
+    unit: By
+  vertica_locked_users:
+    description: Vertica metric vertica_locked_users
+    name: vertica.users.locked
+    unit: '{user}'
+  vertica_login_attempted_total:
+    description: Vertica metric vertica_login_attempted_total
+    kind: sum
+    name: vertica.login.attempted
+    unit: '{login}'
+  vertica_login_failure_total:
+    description: Vertica metric vertica_login_failure_total
+    kind: sum
+    name: vertica.login.failure
+    unit: '{login}'
+  vertica_login_success_total:
+    description: Vertica metric vertica_login_success_total
+    kind: sum
+    name: vertica.login.success
+    unit: '{login}'
+  vertica_planned_file_reads_bytes:
+    description: Vertica metric vertica_planned_file_reads_bytes
+    name: vertica.file.planned.read.bytes
+    unit: By
+  vertica_planned_file_reads_requests_total:
+    description: Vertica metric vertica_planned_file_reads_requests_total
+    kind: sum
+    name: vertica.file.planned.read.requests
+    unit: '{request}'
+  vertica_process_memory_usage_percent:
+    description: Vertica metric vertica_process_memory_usage_percent
+    name: vertica.process.memory.utilization
+    transform: percent_to_ratio
+    unit: '1'
+  vertica_projections_not_up_to_date_total:
+    description: Vertica metric vertica_projections_not_up_to_date_total
+    name: vertica.projection.not_up_to_date
+    unit: '{projection}'
+  vertica_projections_segmented_total:
+    description: Vertica metric vertica_projections_segmented_total
+    name: vertica.projection.segmented
+    unit: '{projection}'
+  vertica_projections_total:
+    description: Vertica metric vertica_projections_total
+    name: vertica.projection.total
+    unit: '{projection}'
+  vertica_projections_unsafe_total:
+    description: Vertica metric vertica_projections_unsafe_total
+    name: vertica.projection.unsafe
+    unit: '{projection}'
+  vertica_projections_unsegmented_total:
+    description: Vertica metric vertica_projections_unsegmented_total
+    name: vertica.projection.unsegmented
+    unit: '{projection}'
+  vertica_query_requests_attempted_total:
+    description: Vertica metric vertica_query_requests_attempted_total
+    kind: sum
+    name: vertica.query.count
+    unit: '{query}'
+  vertica_query_requests_failed_total:
+    description: Vertica metric vertica_query_requests_failed_total
+    kind: sum
+    name: vertica.query.error.count
+    unit: '{query}'
+  vertica_query_requests_processed_rows_total:
+    description: Vertica metric vertica_query_requests_processed_rows_total
+    kind: sum
+    name: vertica.query.rows.processed
+    unit: '{row}'
+  vertica_query_requests_succeeded_total:
+    description: Vertica metric vertica_query_requests_succeeded_total
+    kind: sum
+    name: vertica.query.success.count
+    unit: '{query}'
+  vertica_query_requests_time_ms:
+    description: Vertica metric vertica_query_requests_time_ms
+    kind: histogram
+    name: vertica.query.duration
+    transform: milliseconds_to_seconds
+    unit: s
+  vertica_queued_requests_failed_reservation_total:
+    description: Vertica metric vertica_queued_requests_failed_reservation_total
+    kind: sum
+    name: vertica.query.queue.failed_reservation
+    unit: '{request}'
+  vertica_queued_requests_max_memory_kb:
+    description: Vertica metric vertica_queued_requests_max_memory_kb
+    name: vertica.query.queue.memory.max
+    transform: kilobytes_to_bytes
+    unit: By
+  vertica_queued_requests_total:
+    description: Vertica metric vertica_queued_requests_total
+    name: vertica.query.queue.requests
+    unit: '{request}'
+  vertica_queued_requests_total_memory_kb:
+    description: Vertica metric vertica_queued_requests_total_memory_kb
+    name: vertica.query.queue.memory.total
+    transform: kilobytes_to_bytes
+    unit: By
+  vertica_queued_requests_wait_time_ms:
+    description: Vertica metric vertica_queued_requests_wait_time_ms
+    kind: histogram
+    name: vertica.query.queue.wait.duration
+    transform: milliseconds_to_seconds
+    unit: s
+  vertica_resource_pool_general_memory_borrowed_kb:
+    description: Vertica metric vertica_resource_pool_general_memory_borrowed_kb
+    name: vertica.resource_pool.memory.borrowed
+    transform: kilobytes_to_bytes
+    unit: By
+  vertica_resource_pool_max_concurrency:
+    description: Vertica metric vertica_resource_pool_max_concurrency
+    name: vertica.resource_pool.concurrency.max
+    unit: '{thread}'
+  vertica_resource_pool_max_memory_size_kb:
+    description: Vertica metric vertica_resource_pool_max_memory_size_kb
+    name: vertica.resource_pool.memory.limit
+    transform: kilobytes_to_bytes
+    unit: By
+  vertica_resource_pool_max_query_memory_size_kb:
+    description: Vertica metric vertica_resource_pool_max_query_memory_size_kb
+    name: vertica.resource_pool.memory.query.limit
+    transform: kilobytes_to_bytes
+    unit: By
+  vertica_resource_pool_memory_inuse_kb:
+    description: Vertica metric vertica_resource_pool_memory_inuse_kb
+    name: vertica.resource_pool.memory.in_use
+    transform: kilobytes_to_bytes
+    unit: By
+  vertica_resource_pool_memory_size_actual_kb:
+    description: Vertica metric vertica_resource_pool_memory_size_actual_kb
+    name: vertica.resource_pool.memory.usage
+    transform: kilobytes_to_bytes
+    unit: By
+  vertica_resource_pool_planned_concurrency:
+    description: Vertica metric vertica_resource_pool_planned_concurrency
+    name: vertica.resource_pool.concurrency.planned
+    unit: '{thread}'
+  vertica_resource_pool_priority:
+    description: Vertica metric vertica_resource_pool_priority
+    name: vertica.resource_pool.priority
+    unit: '1'
+  vertica_resource_pool_query_budget_kb:
+    description: Vertica metric vertica_resource_pool_query_budget_kb
+    name: vertica.resource_pool.query.budget
+    transform: kilobytes_to_bytes
+    unit: By
+  vertica_resource_pool_queue_timeout:
+    description: Vertica metric vertica_resource_pool_queue_timeout
+    name: vertica.resource_pool.queue.timeout
+    unit: s
+  vertica_resource_pool_queueing_threshold_kb:
+    description: Vertica metric vertica_resource_pool_queueing_threshold_kb
+    name: vertica.resource_pool.queue.threshold
+    transform: kilobytes_to_bytes
+    unit: By
+  vertica_resource_pool_running_query_count:
+    description: Vertica metric vertica_resource_pool_running_query_count
+    name: vertica.resource_pool.query.running
+    unit: '{query}'
+  vertica_resource_pool_runtime_priority_threshold:
+    description: Vertica metric vertica_resource_pool_runtime_priority_threshold
+    name: vertica.resource_pool.runtime.priority.threshold
+    unit: '1'
+  vertica_sessions_blocked_counter:
+    description: Vertica metric vertica_sessions_blocked_counter
+    name: vertica.session.blocked
+    unit: '{session}'
+  vertica_sessions_running_counter:
+    description: Vertica metric vertica_sessions_running_counter
+    name: vertica.session.running
+    unit: '{session}'
+  vertica_storage_containers_count:
+    description: Vertica metric vertica_storage_containers_count
+    name: vertica.ros.containers
+    unit: '{container}'
+  vertica_system_disk_io_completed_per_second:
+    description: Vertica metric vertica_system_disk_io_completed_per_second
+    name: system.disk.operations
+    unit: '{operation}/s'
+  vertica_system_disk_io_in_progress_counter:
+    description: Vertica metric vertica_system_disk_io_in_progress_counter
+    name: system.disk.operations.in_progress
+    unit: '{operation}'
+  vertica_system_disk_io_read_kb_per_second:
+    description: Vertica metric vertica_system_disk_io_read_kb_per_second
+    name: system.disk.io.read
+    transform: kilobytes_to_bytes
+    unit: By/s
+  vertica_system_disk_io_usage_percent:
+    description: Vertica metric vertica_system_disk_io_usage_percent
+    name: system.disk.utilization
+    transform: percent_to_ratio
+    unit: '1'
+  vertica_system_disk_io_write_kb_per_second:
+    description: Vertica metric vertica_system_disk_io_write_kb_per_second
+    name: system.disk.io.write
+    transform: kilobytes_to_bytes
+    unit: By/s
+  vertica_system_memory_usage_percent:
+    description: Vertica metric vertica_system_memory_usage_percent
+    name: system.memory.utilization
+    transform: percent_to_ratio
+    unit: '1'
+  vertica_tm_operations_attempted_total:
+    description: Vertica metric vertica_tm_operations_attempted_total
+    kind: sum
+    name: vertica.tuple_mover.operations.attempted
+    unit: '{operation}'
+  vertica_tm_operations_completed_total:
+    description: Vertica metric vertica_tm_operations_completed_total
+    kind: sum
+    name: vertica.tuple_mover.operations.completed
+    unit: '{operation}'
+  vertica_tm_operations_failed_total:
+    description: Vertica metric vertica_tm_operations_failed_total
+    kind: sum
+    name: vertica.tuple_mover.operations.failed
+    unit: '{operation}'
+  vertica_tm_operations_ros_count_total:
+    description: Vertica metric vertica_tm_operations_ros_count_total
+    name: vertica.tuple_mover.ros.containers
+    unit: '{container}'
+  vertica_tm_operations_ros_used_bytes_total:
+    description: Vertica metric vertica_tm_operations_ros_used_bytes_total
+    name: vertica.tuple_mover.ros.used
+    unit: By
+  vertica_tm_operations_running_total:
+    description: Vertica metric vertica_tm_operations_running_total
+    name: vertica.tuple_mover.operations.running
+    unit: '{operation}'
+  vertica_total_nodes_count:
+    description: Vertica metric vertica_total_nodes_count
+    name: vertica.node.count
+    unit: '{node}'
+  vertica_transactions_completed_total:
+    description: Vertica metric vertica_transactions_completed_total
+    kind: sum
+    name: vertica.transaction.completed
+    unit: '{transaction}'
+  vertica_transactions_failed_total:
+    description: Vertica metric vertica_transactions_failed_total
+    kind: sum
+    name: vertica.transaction.failed
+    unit: '{transaction}'
+  vertica_transactions_started_total:
+    description: Vertica metric vertica_transactions_started_total
+    kind: sum
+    name: vertica.transaction.started
+    unit: '{transaction}'
+  vertica_up_nodes_count:
+    description: Vertica metric vertica_up_nodes_count
+    name: vertica.node.up.count
+    unit: '{node}'
